@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Patrick+Hand&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#fff1f4;
+  --bg2:#fef6e8;
+  --card:#ffffffee;
+  --accent:#f38fb1;
+  --text:#4a2c2a;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(120deg,var(--bg1),var(--bg2));
+  font-family:'Playfair Display',serif;
+  color:var(--text);
+}
+
+/* 🌸 PETALS */
+.petal{
+  position:absolute;
+  top:-10vh;
+  animation:fall linear infinite;
+  opacity:.85;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* PAGES */
+.page{
+  display:none;
+  height:100vh;
+  width:100%;
+  padding:24px;
+  animation:fade .7s ease;
+}
+
+.page.active{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card{
+  max-width:380px;
+  background:var(--card);
+  padding:34px;
+  border-radius:24px;
+  text-align:center;
+  box-shadow:0 25px 60px rgba(0,0,0,.15);
+}
+
+h1{
+  font-family:'Pacifico',cursive;
+  margin-bottom:16px;
+}
+
+button{
+  margin-top:22px;
+  background:linear-gradient(135deg,#f7a1c4,#e16b96);
+  border:none;
+  color:#fff;
+  padding:14px 28px;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(243,143,177,.6);
+}
+
+.note{
+  font-family:'Patrick Hand',cursive;
+  font-size:22px;
+  line-height:1.7;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:scale(.95)}
+  to{opacity:1;transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌸 PETALS -->
+<script>
+const petals=["🌸"];
+for(let i=0;i<35;i++){
+  const p=document.createElement("div");
+  p.className="petal";
+  p.innerText=petals[Math.floor(Math.random()*petals.length)];
+  p.style.left=Math.random()*100+"vw";
+  p.style.fontSize=(18+Math.random()*24)+"px";
+  p.style.animationDuration=(10+Math.random()*10)+"s";
+  p.style.animationDelay=Math.random()*5+"s";
+  document.body.appendChild(p);
+}
+</script>
+
+<!-- 🎶 SOOTHING BACKGROUND MUSIC -->
+<audio id="bgm" src="soft.mp3" autoplay loop></audio>
+
+<!-- PAGE 1 -->
+<section class="page active">
+  <div class="card">
+    <h1>Hey 🌸</h1>
+    <p>
+      This isn’t just a greeting.<br>
+      It’s a small, calm moment<br>
+      made gently.
+    </p>
+    <button onclick="next()">Open</button>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div class="card">
+    <div class="note">
+      Some people don’t try to stand out.<br>
+      They just make moments feel nicer<br>
+      without even trying.<br><br>
+
+      No explanations needed.<br>
+      No roles to play.<br>
+      No expectations attached.<br><br>
+
+      Just one of those presences<br>
+      that makes conversations lighter,<br>
+      silences easier,<br>
+      and days a little better.
+    </div>
+    <button onclick="next()">Next</button>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <div class="card">
+    <h2>Before 2026 begins ✨</h2>
+    <p class="note">
+      I’m genuinely happy<br>
+      that you exist in my world,<br>
+      in whatever way life allows.<br><br>
+
+      Some people add warmth<br>
+      to moments and years<br>
+      just by being part of them.<br><br>
+
+      Wishing you ease, smiles,<br>
+      good days, and calm moments ahead.<br><br>
+
+      <b>Happy New Year 2026 🎆🌸</b>
+    </p>
+    <button onclick="restart()">Again</button>
+  </div>
+</section>
+
+<script>
+let i=0;
+const pages=document.querySelectorAll(".page");
+
+// mobile autoplay fix
+document.body.addEventListener("click",()=>{
+  document.getElementById("bgm").play();
+},{once:true});
+
+function next(){
+  pages[i].classList.remove("active");
+  i++;
+  pages[i].classList.add("active");
+}
+
+function restart(){
+  pages[i].classList.remove("active");
+  i=0;
+  pages[i].classList.add("active");
+}
+</script>
+
+</body>
+</html>
